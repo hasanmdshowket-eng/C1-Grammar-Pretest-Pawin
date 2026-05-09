@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>C1 Advanced Grammar Test | Cambridge‑Style</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      background: linear-gradient(145deg, #d4e4f7 0%, #eaf2fb 60%, #ffffff 100%);
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      color: #1a2b3c;
+    }
+
+    .main-container {
+      max-width: 950px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      box-shadow: 0 20px 45px rgba(0, 40, 80, 0.2), 0 4px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid #b0c7e0;
+    }
+
+    .header {
+      background: #00305b;
+      background: linear-gradient(135deg, #00305b 0%, #002843 100%);
+      padding: 2rem 2rem 1.5rem;
+      color: white;
+      border-bottom: 4px solid #ffd966;
+    }
+
+    .header h1 {
+      font-size: 2.4rem;
+      font-weight: normal;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+    .header .subtitle {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: #c5d9ef;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .timer-box {
+      background: #00172b;
+      padding: 0.75rem 1.8rem;
+      border-radius: 3rem;
+      font-size: 2rem;
+      font-weight: bold;
+      font-family: 'Times New Roman', serif;
+      letter-spacing: 2px;
+      color: #ffffff;
+      background: linear-gradient(180deg, #002b4d 0%, #001220 100%);
+      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .timer-icon {
+      font-size: 1.5rem;
+    }
+
+    .control-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      background: #f0f4fc;
+      border: 1px solid #7f9bc2;
+      padding: 0.7rem 2rem;
+      font-family: 'Times New Roman', serif;
+      font-size: 1.1rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      background: white;
+      transition: all 0.2s;
+      font-weight: bold;
+      color: #00305b;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .btn:hover {
+      background: #e0ebff;
+      border-color: #00305b;
+      box-shadow: 0 6px 14px rgba(0, 30, 70, 0.15);
+    }
+
+    .btn-primary {
+      background: #00305b;
+      color: white;
+      border: none;
+      background: #004680;
+    }
+    .btn-primary:hover {
+      background: #002b4a;
+    }
+
+    .test-body {
+      padding: 2rem 2rem 3rem;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: bold;
+      color: #00305b;
+      margin: 2rem 0 1rem;
+      border-bottom: 2px solid #c7d9f0;
+      padding-bottom: 0.3rem;
+    }
+
+    .reading-text {
+      background: #f2f7ff;
+      padding: 1.5rem 2rem;
+      border-radius: 1.2rem;
+      margin-bottom: 1.8rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: #0b1e33;
+      border-left: 6px solid #00305b;
+    }
+
+    .question-block {
+      margin: 1.8rem 0 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      transition: background 0.2s;
+    }
+
+    .question-block:hover {
+      background: #f5f9ff;
+    }
+
+    .q-text {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      font-weight: bold;
+      color: #00305b;
+      min-width: 2.2rem;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2rem;
+      margin-left: 2.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .option input[type="radio"] {
+      transform: scale(1.2);
+      accent-color: #00305b;
+      cursor: pointer;
+    }
+
+    .hint-container {
+      margin-left: 2.8rem;
+      margin-top: 0.4rem;
+      display: none;
+    }
+
+    .hint-btn {
+      background: none;
+      border: none;
+      color: #004680;
+      font-family: 'Times New Roman', serif;
+      font-size: 0.95rem;
+      text-decoration: underline dotted;
+      cursor: pointer;
+      margin-left: 0.8rem;
+      font-weight: normal;
+      padding: 0.2rem 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .hint-btn:hover {
+      color: #001a33;
+      text-decoration: underline;
+    }
+
+    .hint-text {
+      background: #e7f0fd;
+      padding: 0.8rem 1.2rem;
+      border-radius: 0.7rem;
+      color: #003366;
+      font-style: italic;
+      margin: 0.3rem 0;
+      border: 1px dashed #7f9bc2;
+      font-size: 0.98rem;
+    }
+
+    .error-highlight {
+      background: #ffebeb;
+    }
+
+    hr {
+      border: 0.5px solid #d0dcec;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .submit-area {
+      margin-top: 3rem;
+      text-align: center;
+    }
+
+    .results-panel {
+      background: #f0f6ff;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      margin-top: 2rem;
+      border: 1px solid #99b8dd;
+    }
+
+    .download-btn {
+      background: #00305b;
+      color: white;
+      padding: 1rem 2.5rem;
+      font-size: 1.2rem;
+      border-radius: 3rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 650px) {
+      .header h1 {
+        font-size: 1.8rem;
+      }
+      .options {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .timer-box {
+        font-size: 1.5rem;
+        padding: 0.4rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="main-container" id="mainApp">
+  <div class="header">
+    <h1>📘 C1 Advanced Grammar Test</h1>
+    <div class="subtitle">
+      <span>Cambridge B2 First for Schools Style · 40 MCQs</span>
+      <div class="timer-box" id="timerDisplay">
+        <span class="timer-icon">⏳</span> <span id="timeLeft">30:00</span>
+      </div>
+    </div>
+    <div class="control-buttons">
+      <button class="btn" id="startBtn" disabled>▶ Start Test</button>
+      <button class="btn btn-primary" id="submitBtn" disabled>✅ Submit Answers</button>
+    </div>
+  </div>
+
+  <div class="test-body" id="testBody">
+    <!-- Questions will be injected via JS to keep code clean, but static HTML also works. I'll use JavaScript generation for better hint management. -->
+  </div>
+
+  <div id="resultsContainer" style="padding: 0 2rem 2rem;"></div>
+</div>
+
+<script>
+  (function() {
+    // ----- CORRECT ANSWERS MAP (1..40) -----
+    const correctAnswers = {
+      1: 'B', 2: 'B', 3: 'B', 4: 'B', 5: 'D', 6: 'B', 7: 'C', 8: 'C',
+      9: 'A', 10: 'A', 11: 'B', 12: 'A', 13: 'C', 14: 'A', 15: 'A', 16: 'A',
+      17: 'A', 18: 'B', 19: 'B', 20: 'B', 21: 'A', 22: 'A', 23: 'A', 24: 'A',
+      25: 'A', 26: 'A', 27: 'B', 28: 'A', 29: 'B', 30: 'B', 31: 'B', 32: 'A',
+      33: 'A', 34: 'A', 35: 'C', 36: 'A', 37: 'C', 38: 'B', 39: 'C', 40: 'B'
+    };
+
+    // Grammar category mapping: passive, present, avoidance
+    const questionCategories = {
+      1: 'passive', 2: 'present', 3: 'passive', 4: 'present', 5: 'avoidance',
+      6: 'passive', 7: 'avoidance', 8: 'present', 9: 'passive', 10: 'passive',
+      11: 'present', 12: 'present', 13: 'avoidance', 14: 'avoidance', 15: 'passive',
+      16: 'avoidance', 17: 'passive', 18: 'present', 19: 'avoidance', 20: 'present',
+      21: 'passive', 22: 'passive', 23: 'present', 24: 'avoidance', 25: 'present',
+      26: 'passive', 27: 'avoidance', 28: 'passive', 29: 'present', 30: 'avoidance',
+      31: 'passive', 32: 'present', 33: 'avoidance', 34: 'avoidance', 35: 'avoidance',
+      36: 'avoidance', 37: 'avoidance', 38: 'avoidance', 39: 'avoidance', 40: 'avoidance'
+    };
+
+    // Hints for each question (AI Tutor style, no direct answers)
+    const hints = {
+      1: "Hint: Use an impersonal passive structure with 'be known' to report what people generally believe.",
+      2: "Hint: The scientists are currently engaged in the action. Choose a present tense that indicates ongoing activity.",
+      3: "Hint: The Northern Lights cannot see themselves. A modal passive is needed to express possibility.",
+      4: "Hint: The magnetic field's protection is a permanent fact; use the simple present.",
+      5: "Hint: To avoid repeating 'the Northern Lights', use a plural demonstrative pronoun that refers to 'lights'.",
+      6: "Hint: Informal passives often use 'get' instead of 'be'. Choose the correct form.",
+      7: "Hint: After 'the only', we use 'such' + article + noun to mean 'of that type'.",
+      8: "Hint: The sentence describes a gradual change; present continuous often shows developing trends.",
+      9: "Hint: After modal 'must', the passive requires 'be' + past participle.",
+      10: "Hint: The reporting verb 'believe' in the passive is followed by a perfect infinitive ('to have + past participle') for a past action.",
+      11: "Hint: 'Belong' is a state verb; it does not normally appear in continuous form.",
+      12: "Hint: The construction 'constantly + -ing' is used to complain about annoying habits (present continuous).",
+      13: "Hint: You need a plural pronoun to replace 'exam results'; 'that' is singular.",
+      14: "Hint: 'The only ... library' requires a word meaning 'of that type'. Use 'such'.",
+      15: "Hint: Informal passive with 'get' – which form fits the past time?",
+      16: "Hint: 'Do so' replaces a previously mentioned verb phrase. Check the pattern.",
+      17: "Hint: Impersonal passive with 'believe': object + be believed + perfect infinitive (passive) for a past deliberate action.",
+      18: "Hint: 'Own' is a state verb; continuous is not standard. Keep the present simple.",
+      19: "Hint: Use 'do so' to avoid repeating 'raised money' in formal English.",
+      20: "Hint: 'Taste' here describes a state, not an action. Avoid continuous.",
+      21: "Hint: Transform 'It is estimated that...' into 'X are estimated to...' with a simple infinitive.",
+      22: "Hint: Informal passive using 'get' – choose the correct past form.",
+      23: "Hint: The sentence describes a change happening now; use present continuous.",
+      24: "Hint: To avoid repeating 'experience', use 'that' (singular) after 'with'.",
+      25: "Hint: The verb 'taste' describing perception is a state verb. Find the error.",
+      26: "Hint: 'Get' passive in the past: correct form is 'got stolen' or 'was stolen'.",
+      27: "Hint: 'Results' is plural, so the pronoun must be plural. 'That' is singular.",
+      28: "Hint: Modal passive requires 'be' + past participle. Something is missing.",
+      29: "Hint: 'Is always ...' with a habit needs an -ing form for complaint.",
+      30: "Hint: After 'refused', we usually use the infinitive, not gerund, with 'do so'.",
+      31: "Hint: The castle was built in the past; passive voice requires past time.",
+      32: "Hint: 'Own' is a state verb; continuous is not correct.",
+      33: "Hint: The sentence introduces a new focus. Use a demonstrative that emphasises the skill just mentioned.",
+      34: "Hint: The birds are close in the text; use 'these' to refer to them.",
+      35: "Hint: The theory was mentioned earlier; 'that' suggests distance in time.",
+      36: "Hint: Comparison of 'navigation system' (singular) – use 'that of'.",
+      37: "Hint: 'Test ... theory' – use 'this' to refer to the current idea.",
+      38: "Hint: The trackers are plural and already mentioned; use 'those'.",
+      39: "Hint: 'Such' + article + adjective + noun to express 'so small an animal'.",
+      40: "Hint: 'Do so' replaces the verb phrase 'perform such complex feats'."
+    };
+
+    // ----- QUESTION DATA -----
+    const sections = [
+      {
+        title: "SECTION A – Multiple‑Choice Cloze",
+        instruction: "Read the text below and choose the correct word for each gap (A, B, C or D).",
+        readingText: `<strong>The Aurora Borealis</strong><br><br>
+        The Aurora Borealis, or Northern Lights, (1) ___ one of the most spectacular natural displays on Earth. Scientists (2) ___ the phenomenon with advanced satellites to better understand its exact mechanisms. The lights (3) ___ from countries like Norway and Canada during the winter months, when the sky is darkest. The Earth’s magnetic field (4) ___ us from solar wind particles, but near the poles some particles enter the atmosphere and create the green, red and purple glow. The Northern Lights are generally brighter than (5) ___ of the Southern Lights, due to different atmospheric conditions. Photographers often complain that their camera equipment (6) ___ in the extreme cold, even inside protective cases. It is the only (7) ___ light show on Earth that can regularly be seen from space with the naked eye. With solar activity currently on the rise, the frequency of aurora sightings (8) ___ steadily.`,
+        questions: [
+          {id:1, text:'(1) ___', options:['A. are known as','B. is known to be','C. knows to be','D. is known as being']},
+          {id:2, text:'(2) ___', options:['A. monitor','B. are monitoring','C. have monitored','D. monitoring']},
+          {id:3, text:'(3) ___', options:['A. can see','B. can be seen','C. could see','D. are seeing']},
+          {id:4, text:'(4) ___', options:['A. is protecting','B. protects','C. has protected','D. is protect']},
+          {id:5, text:'(5) ___', options:['A. that','B. this','C. these','D. those']},
+          {id:6, text:'(6) ___', options:['A. is damaged','B. gets damaged','C. gets damaging','D. got damaged']},
+          {id:7, text:'(7) ___', options:['A. such','B. so','C. such a','D. such an']},
+          {id:8, text:'(8) ___', options:['A. increase','B. increased','C. is increasing','D. have increased']}
+        ]
+      },
+      {
+        title: "SECTION B – Open Cloze Multiple‑Choice",
+        instruction: "For each sentence, choose the word that correctly completes the gap (A, B, C or D).",
+        questions: [
+          {id:9, text:'The new regulations must ___ introduced without further delay.', options:['A. be','B. to be','C. been','D. being']},
+          {id:10, text:'The escaped prisoner is believed ___ fled to a neighbouring country.', options:['A. to have','B. having','C. have','D. to having']},
+          {id:11, text:'This valuable necklace ___ to my great‑grandmother.', options:['A. is belonging','B. belongs','C. belong','D. belonging']},
+          {id:12, text:'Why ___ you constantly checking your phone during the lesson?', options:['A. are','B. do','C. have','D. were']},
+          {id:13, text:'Our final exam results were far better than ___ of the previous year group.', options:['A. that','B. these','C. those','D. this']},
+          {id:14, text:'The town has a library that is open 24 hours a day; it is the only ___ library in the entire region.', options:['A. such','B. so','C. that','D. this']},
+          {id:15, text:'Unfortunately, my laptop ___ damaged while I was travelling home.', options:['A. got','B. was get','C. has','D. is']},
+          {id:16, text:'She promised to complete the report on time, but she never did ___.', options:['A. so','B. such','C. that','D. it']}
+        ]
+      },
+      {
+        title: "SECTION C – Key Word Transformations",
+        instruction: "Read the original sentence and the key word. Choose the correct rewritten sentence (A, B, C or D).",
+        questions: [
+          {id:17, text:'People believe the fire was started deliberately. <br><em>Key word: BELIEVED</em>', options:['A. The fire is believed to have been started deliberately.','B. The fire is believed that it was started deliberately.','C. The fire believed to start deliberately.','D. The fire is believed starting deliberately.']},
+          {id:18, text:'I do not own a car. <br><em>Key word: OWNING</em>', options:['A. I\'m not owning a car.','B. I don\'t own a car.','C. I haven\'t owned a car.','D. I not owning a car.']},
+          {id:19, text:'Our school raised money for charity, and few other schools raised money. <br><em>Key word: DID</em>', options:['A. …, but few other schools did it.','B. …, but few other schools did so.','C. …, but few other schools did that.','D. …, but few other schools did.']},
+          {id:20, text:'This coffee has a delicious taste. <br><em>Key word: TASTES</em>', options:['A. This coffee is tasting delicious.','B. This coffee tastes delicious.','C. This coffee is tasted delicious.','D. This coffee has tasted delicious.']},
+          {id:21, text:'It is estimated that millions of people visit the historic site every year. <br><em>Key word: ESTIMATED</em>', options:['A. Millions of people are estimated to visit the site every year.','B. Millions of people are estimated that visit the site every year.','C. Millions of people estimate to visit the site every year.','D. Millions of people estimated visiting the site every year.']},
+          {id:22, text:'My bike was stolen last night. <br><em>Key word: GOT</em>', options:['A. My bike got stolen last night.','B. My bike got steal last night.','C. My bike was get stolen last night.','D. My bike got stealed last night.']},
+          {id:23, text:'The number of electric cars is growing rapidly. <br><em>Key word: INCREASE</em>', options:['A. The number of electric cars is increasing rapidly.','B. The number of electric cars increases rapidly.','C. The number of electric cars has increased rapidly.','D. The number of electric cars is increased rapidly.']},
+          {id:24, text:'The experience of our team was compared with the experience of the other group. <br><em>Key word: THAT</em>', options:['A. The experience of our team was compared with that of the other group.','B. The experience of our team was compared with those of the other group.','C. The experience of our team was compared with this of the other group.','D. The experience of our team was compared with the one of the other group.']}
+        ]
+      },
+      {
+        title: "SECTION D – Error Identification",
+        instruction: "Each sentence has four underlined parts marked A, B, C and D. One part is incorrect. Choose the letter of the incorrect part.",
+        questions: [
+          {id:25, text:'The coffee <u>A. is tasting</u> / <u>B. delicious</u> / <u>C. today</u> / <u>D. .</u>', options:['A','B','C','D']},
+          {id:26, text:'My bicycle <u>A. get stolen</u> / <u>B. last night</u> / <u>C. from outside</u> / <u>D. the café.</u>', options:['A','B','C','D']},
+          {id:27, text:'The exam results of this class were <u>A. better</u> / <u>B. than that</u> / <u>C. of the</u> / <u>D. previous year.</u>', options:['A','B','C','D']},
+          {id:28, text:'New laws <u>A. should created</u> / <u>B. to regulate</u> / <u>C. the use of</u> / <u>D. electric scooters.</u>', options:['A','B','C','D']},
+          {id:29, text:'She <u>A. is always</u> / <u>B. complain</u> / <u>C. about</u> / <u>D. the long queues.</u>', options:['A','B','C','D']},
+          {id:30, text:'They asked us to leave immediately, but we <u>A. refused</u> / <u>B. doing so</u> / <u>C. and remained</u> / <u>D. inside.</u>', options:['A','B','C','D']},
+          {id:31, text:'It <u>A. is believed that</u> / <u>B. the castle is building</u> / <u>C. in the 12th century</u> / <u>D. by the Normans.</u>', options:['A','B','C','D']},
+          {id:32, text:'The company <u>A. is owning</u> / <u>B. a large factory</u> / <u>C. on the outskirts</u> / <u>D. of the city.</u>', options:['A','B','C','D']}
+        ]
+      },
+      {
+        title: "SECTION E – Discourse Gap‑Fill (Reference Words)",
+        instruction: "Read the text and choose the best word or phrase to fill each gap.",
+        readingText: `<strong>How Homing Pigeons Find Their Way</strong><br><br>
+        Homing pigeons have long been famous for their incredible ability to navigate over huge distances. (33) ___ is a skill that has fascinated people for centuries. Scientists are still investigating exactly how (34) ___ birds achieve such remarkable precision. One popular theory is that they use the Earth’s magnetic field; (35) ___ was first suggested in the 19th century but has recently gained strong experimental support. The pigeons’ internal navigation system seems to be far more sophisticated than (36) ___ of many other migratory birds. In order to test (37) ___, researchers have built special aviaries that block magnetic signals. In a recent experiment, the birds were fitted with tiny GPS trackers. (38) ___ trackers showed that pigeons frequently follow major roads and landmarks. It is astonishing that (39) ___ small animal can perform such complex feats of orientation. Not all bird species can (40) ___, however; some rely entirely on visual cues.`,
+        questions: [
+          {id:33, text:'(33) ___', options:['A. This','B. It','C. That','D. Such']},
+          {id:34, text:'(34) ___', options:['A. these','B. those','C. such','D. this']},
+          {id:35, text:'(35) ___', options:['A. This','B. It','C. That','D. Such']},
+          {id:36, text:'(36) ___', options:['A. that','B. those','C. these','D. this']},
+          {id:37, text:'(37) ___', options:['A. it','B. them','C. this','D. that']},
+          {id:38, text:'(38) ___', options:['A. These','B. Those','C. Such','D. This']},
+          {id:39, text:'(39) ___', options:['A. such','B. such an','C. such a','D. so']},
+          {id:40, text:'(40) ___', options:['A. do','B. do so','C. make so','D. do it']}
+        ]
+      }
+    ];
+
+    // ----- APP STATE -----
+    let timerInterval = null;
+    let timeSeconds = 30 * 60; // 30 minutes
+    let testStarted = false;
+    let testSubmitted = false;
+
+    const startBtn = document.getElementById('startBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const timerDisplay = document.getElementById('timeLeft');
+    const testBody = document.getElementById('testBody');
+    const resultsContainer = document.getElementById('resultsContainer');
+
+    function renderTest() {
+      let html = '';
+      sections.forEach((sec, secIdx) => {
+        html += `<div class="section-title">${sec.title}</div>`;
+        if (sec.instruction) html += `<p style="margin-bottom:1rem; color:#2a405b;"><em>${sec.instruction}</em></p>`;
+        if (sec.readingText) html += `<div class="reading-text">${sec.readingText}</div>`;
+        sec.questions.forEach(q => {
+          html += `<div class="question-block" id="qblock-${q.id}">`;
+          html += `<div class="q-text"><span class="q-num">${q.id}.</span> ${q.text}</div>`;
+          html += `<div class="options">`;
+          q.options.forEach((opt, idx) => {
+            const letter = opt.charAt(0); // A, B, C, D
+            html += `<label class="option"><input type="radio" name="q${q.id}" value="${letter}"> ${opt}</label>`;
+          });
+          html += `</div>`;
+          html += `<button class="hint-btn" onclick="toggleHint(${q.id})">💡 AI Tutor Hint</button>`;
+          html += `<div class="hint-container" id="hint-${q.id}"><div class="hint-text">${hints[q.id] || 'Think about the grammar structure from your C1 lessons.'}</div></div>`;
+          html += `</div>`;
+          if (secIdx < sections.length-1 || q.id < 40) html += `<hr>`;
+        });
+      });
+      testBody.innerHTML = html;
+    }
+
+    window.toggleHint = function(qId) {
+      const hintDiv = document.getElementById(`hint-${qId}`);
+      if (hintDiv.style.display === 'block') {
+        hintDiv.style.display = 'none';
+      } else {
+        hintDiv.style.display = 'block';
+      }
+    };
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timeSeconds / 60);
+      const secs = timeSeconds % 60;
+      timerDisplay.textContent = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+    }
+
+    function startTimer() {
+      if (testStarted || testSubmitted) return;
+      testStarted = true;
+      startBtn.disabled = true;
+      submitBtn.disabled = false;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeSeconds--;
+        updateTimerDisplay();
+        if (timeSeconds <= 0) {
+          clearInterval(timerInterval);
+          alert('⏰ Time is up! Your answers will be submitted automatically.');
+          submitTest();
+        }
+      }, 1000);
+    }
+
+    function submitTest() {
+      if (testSubmitted) return;
+      testSubmitted = true;
+      clearInterval(timerInterval);
+      submitBtn.disabled = true;
+      startBtn.disabled = true;
+      // Collect answers
+      const userAnswers = {};
+      let totalCorrect = 0;
+      let sectionScores = [0,0,0,0,0]; // A-E
+      const sectionQMap = [
+        [1,2,3,4,5,6,7,8],
+        [9,10,11,12,13,14,15,16],
+        [17,18,19,20,21,22,23,24],
+        [25,26,27,28,29,30,31,32],
+        [33,34,35,36,37,38,39,40]
+      ];
+      const detailedResults = [];
+
+      for (let qid = 1; qid <= 40; qid++) {
+        const selected = document.querySelector(`input[name="q${qid}"]:checked`);
+        const userAns = selected ? selected.value : null;
+        const correct = correctAnswers[qid];
+        const isCorrect = (userAns === correct);
+        if (isCorrect) totalCorrect++;
+        // Find section index
+        let secIdx = sectionQMap.findIndex(arr => arr.includes(qid));
+        if (secIdx !== -1 && isCorrect) sectionScores[secIdx]++;
+        detailedResults.push({
+          qid, userAns, correct, isCorrect,
+          category: questionCategories[qid] || 'unknown'
+        });
+      }
+
+      // Category analysis
+      const catCount = {passive:0, present:0, avoidance:0};
+      const catCorrect = {passive:0, present:0, avoidance:0};
+      detailedResults.forEach(r => {
+        const cat = r.category;
+        if (catCount[cat] !== undefined) {
+          catCount[cat]++;
+          if (r.isCorrect) catCorrect[cat]++;
+        }
+      });
+
+      const strengths = [];
+      const weaknesses = [];
+      for (let cat of ['passive','present','avoidance']) {
+        const percent = (catCorrect[cat] / catCount[cat]) * 100;
+        if (percent >= 80) strengths.push(`${cat} (${Math.round(percent)}%)`);
+        else if (percent < 60) weaknesses.push(`${cat} (${Math.round(percent)}%)`);
+      }
+
+      // Build results HTML
+      let resultHtml = `<div class="results-panel">`;
+      resultHtml += `<h2 style="color:#00305b;">📊 Your Grammar Assessment Report</h2>`;
+      resultHtml += `<p><strong>Total Score:</strong> ${totalCorrect} / 40 (${Math.round(totalCorrect/40*100)}%)</p>`;
+      resultHtml += `<h3>Section‑wise breakdown:</h3><ul>`;
+      const sectionNames = ['A – Cloze','B – Open Cloze MCQ','C – Key Word Transform.','D – Error Identification','E – Discourse Gap‑Fill'];
+      sectionNames.forEach((name, idx) => {
+        resultHtml += `<li><strong>${name}:</strong> ${sectionScores[idx]} / ${sectionQMap[idx].length}</li>`;
+      });
+      resultHtml += `</ul>`;
+
+      resultHtml += `<h3>Strengths & Weaknesses</h3>`;
+      if (strengths.length) resultHtml += `<p>✅ <strong>Strengths:</strong> ${strengths.join(', ')}</p>`;
+      else resultHtml += `<p>✅ Keep working on all areas.</p>`;
+      if (weaknesses.length) resultHtml += `<p>⚠️ <strong>Areas for improvement:</strong> ${weaknesses.join(', ')}</p>`;
+      else resultHtml += `<p>🎉 No major weaknesses detected.</p>`;
+
+      // 2-week roadmap based on weaknesses
+      resultHtml += `<h3>📅 Two‑Week Study Roadmap</h3>`;
+      resultHtml += generateRoadmap(weaknesses, catCorrect, catCount);
+
+      resultHtml += `<button class="btn download-btn" id="downloadReportBtn">📥 Download Full Report (Word Document)</button>`;
+      resultHtml += `</div>`;
+      resultsContainer.innerHTML = resultHtml;
+
+      document.getElementById('downloadReportBtn').addEventListener('click', () => {
+        generateWordReport(totalCorrect, sectionScores, sectionNames, sectionQMap, strengths, weaknesses, catCorrect, catCount, detailedResults);
+      });
+
+      // Scroll to results
+      resultsContainer.scrollIntoView({behavior:'smooth'});
+    }
+
+    function generateRoadmap(weaknesses, catCorrect, catCount) {
+      let plan = '<div style="background:#eef3fc; padding:1rem; border-radius:1rem;">';
+      plan += '<p><em>Based on your performance, here is a personalised 2‑week plan:</em></p>';
+      const weakTopics = weaknesses.map(w => w.split(' ')[0]); // 'passive', etc.
+      const allTopics = ['passive','present','avoidance'];
+      const topicNames = {passive:'Advanced Passives', present:'Present Simple & Continuous', avoidance:'Avoiding Repetition'};
+      
+      plan += '<ul>';
+      // Week 1: Focus on weakest topics
+      plan += '<li><strong>Week 1 – Targeted Review</strong><ul>';
+      if (weakTopics.includes('passive')) {
+        plan += `<li>Day 1–2: Review impersonal passive, modals + passive, and <em>get</em> passive. Do 10 transformation exercises.</li>`;
+      }
+      if (weakTopics.includes('present')) {
+        plan += `<li>Day 3–4: Study state verbs vs action verbs, and special uses (complaints, changes). Complete gap‑fill tasks.</li>`;
+      }
+      if (weakTopics.includes('avoidance')) {
+        plan += `<li>Day 5–6: Practise using <em>that/those, such, do so</em>. Write a short paragraph replacing repeated words.</li>`;
+      }
+      plan += `<li>Day 7: Mixed review quiz focusing on your weak areas.</li></ul></li>`;
+      
+      plan += '<li><strong>Week 2 – Consolidation & Exam Practice</strong><ul>';
+      plan += `<li>Day 8–9: Timed practice of all C1 grammar topics (15‑minute drills).</li>`;
+      plan += `<li>Day 10–11: Cambridge‑style Use of English parts (open cloze, key word transformations).</li>`;
+      plan += `<li>Day 12: Full mock test similar to today’s; analyse mistakes.</li>`;
+      plan += `<li>Day 13: Review any remaining errors; create your own reference sheet.</li>`;
+      plan += `<li>Day 14: Light revision and confidence‑building exercises.</li>`;
+      plan += '</ul></li></ul>';
+      plan += '<p><em>Use the AI Tutor hints as mini‑lessons during your practice.</em></p>';
+      plan += '</div>';
+      return plan;
+    }
+
+    function generateWordReport(totalCorrect, sectionScores, sectionNames, sectionQMap, strengths, weaknesses, catCorrect, catCount, detailedResults) {
+      const now = new Date().toLocaleDateString();
+      let htmlContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset="utf-8"><title>C1 Grammar Report</title>
+        <style>
+          body { font-family: 'Times New Roman', serif; margin: 2cm; }
+          h1 { color: #00305b; }
+          table { border-collapse: collapse; width: 100%; margin:1rem 0; }
+          th, td { border: 1px solid #00305b; padding: 8px; text-align: center; }
+          th { background: #00305b; color: white; }
+          .strength { color: #2d6a4f; }
+          .weakness { color: #b0413e; }
+        </style>
+        </head>
+        <body>
+          <h1>C1 Advanced Grammar – Detailed Report</h1>
+          <p><strong>Date:</strong> ${now}</p>
+          <p><strong>Overall Score:</strong> ${totalCorrect}/40 (${Math.round(totalCorrect/40*100)}%)</p>
+          
+          <h2>Section Scores</h2>
+          <table>
+            <tr><th>Section</th><th>Score</th><th>Total</th></tr>
+      `;
+      sectionNames.forEach((name, idx) => {
+        htmlContent += `<tr><td>${name}</td><td>${sectionScores[idx]}</td><td>${sectionQMap[idx].length}</td></tr>`;
+      });
+      htmlContent += `</table>`;
+
+      htmlContent += `<h2>Item‑by‑Item Analysis</h2><table><tr><th>Q#</th><th>Your Answer</th><th>Correct</th><th>Result</th><th>Topic</th></tr>`;
+      detailedResults.forEach(r => {
+        const res = r.isCorrect ? '✔' : '✖';
+        htmlContent += `<tr><td>${r.qid}</td><td>${r.userAns || '-'}</td><td>${r.correct}</td><td>${res}</td><td>${r.category}</td></tr>`;
+      });
+      htmlContent += `</table>`;
+
+      htmlContent += `<h2>Strengths & Weaknesses</h2>`;
+      if (strengths.length) htmlContent += `<p class="strength"><strong>Strengths:</strong> ${strengths.join(', ')}</p>`;
+      if (weaknesses.length) htmlContent += `<p class="weakness"><strong>Areas for Improvement:</strong> ${weaknesses.join(', ')}</p>`;
+
+      htmlContent += `<h2>Two‑Week Study Roadmap</h2>`;
+      htmlContent += document.querySelector('.results-panel').innerHTML; // crude but includes roadmap
+      htmlContent += `</body></html>`;
+
+      const blob = new Blob([htmlContent], { type: 'application/msword' }); // .doc
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `C1_Grammar_Report_${now.replace(/\//g,'-')}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    startBtn.addEventListener('click', startTimer);
+    submitBtn.addEventListener('click', submitTest);
+
+    // Initial render
+    renderTest();
+    // Enable start button after render
+    startBtn.disabled = false;
+  })();
+</script>
+</body>
+</html>
